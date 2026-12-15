@@ -1,3 +1,193 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chemische Bindungen</title><link rel="stylesheet" href="css/bindungen.css"><link rel="stylesheet" href="css/design-system.css"></head><body><div data-navigation></div><main class="container"><section class="login-card" id="login-card" aria-labelledby="login-title"><p class="eyebrow">CHEMISCHE BINDUNGEN</p><h1 id="login-title">CHEMISCHE BINDUNGEN</h1><p class="subtitle">Deine interaktive Lerneinheit</p><p>Gib deinen persönlichen Zugangscode ein.</p><form id="login-form"><label for="student-code">Persönlicher Zugangscode</label><input id="student-code" name="student-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Zum Beispiel: 9B-K7PX-4M" required><button class="btn btn-primary" type="submit">Lerneinheit starten</button></form><p class="login-feedback" id="login-feedback" role="status" aria-live="polite"></p></section><section class="welcome-card" id="welcome-card" hidden aria-labelledby="welcome-title"><p class="eyebrow">CHEMISCHE BINDUNGEN</p><h1 id="welcome-title">Willkommen zurück!</h1><p>Dein Lernfortschritt: <strong id="overall-progress">0 %</strong></p><p>Zuletzt bearbeitet: <strong id="last-position">Noch nicht begonnen</strong></p><div class="actions"><a class="btn btn-primary" id="continue-learning" href="pse.html">Weiterlernen →</a><button class="btn" id="logout" type="button">Abmelden</button></div></section><section class="course-home" id="course-home" hidden><section class="hero"><p class="eyebrow">Materie unter der Lupe</p><h1>CHEMISCHE<br>BINDUNGEN</h1><p class="subtitle">Was hält Materie zusammen?</p></section><section class="substance-grid" aria-label="Drei Stoffe unter der Lupe"><article class="substance"><div class="substance-visual"><div class="crystal" aria-hidden="true"></div></div><h2>SALZ</h2><div class="zoom-path"><span>Kristall</span>→<span class="accent-ionic">Ionengitter</span></div></article><article class="substance"><div class="substance-visual"><div class="drop" aria-hidden="true"></div></div><h2>WASSER</h2><div class="zoom-path"><span>Tropfen</span>→<span class="accent-covalent">H₂O</span></div></article><article class="substance"><div class="substance-visual"><div class="copper" aria-hidden="true"></div></div><h2>KUPFER</h2><div class="zoom-path"><span>Metall</span>→<span class="accent-metallic">Metallgitter</span></div></article></section><p class="look-closer">Schau genauer hin.</p><div class="actions"><a class="btn btn-primary" id="start" href="pse.html">ENTDECKEN</a><button class="btn btn-danger" id="reset" hidden>FORTSCHRITT ZURÜCKSETZEN</button></div></section></main><footer class="footer">Materie unter der Lupe · offline nutzbar</footer><script src="js/progress.js"></script><script src="js/auth.js"></script><script src="js/navigation.js"></script><script>
-document.addEventListener('DOMContentLoaded',()=>{const loginCard=document.querySelector('#login-card'),welcome=document.querySelector('#welcome-card'),course=document.querySelector('#course-home'),form=document.querySelector('#login-form'),feedback=document.querySelector('#login-feedback');function render(){const p=BindungenProgress.loadProgress(),has=BindungenAuth.isLoggedIn(),percent=Math.round(p.completedMissions.length/12*100),last=p.lastPosition;loginCard.hidden=has;welcome.hidden=!has;course.hidden=!has;if(!has)return;document.querySelector('#overall-progress').textContent=percent+' %';document.querySelector('#last-position').textContent=last||'Noch nicht begonnen';document.querySelector('#continue-learning').href=last||'pse.html';const start=document.querySelector('#start'),reset=document.querySelector('#reset'),started=p.completedMissions.length>0;if(started){start.textContent='WEITERLERNEN';start.href=['','pse.html','bindungscode.html','edelgasregel.html','ionenbildung.html','ionengitter.html','salze.html','atombindung.html','lewis.html','metallbindung.html','metalleigenschaften.html','bindungsdetektiv.html','finale.html'][p.currentMission];reset.hidden=false}if(!reset.dataset.bound){reset.dataset.bound='1';reset.addEventListener('click',()=>{if(confirm('Den gesamten Lernfortschritt zurücksetzen?')){BindungenProgress.resetProgress();location.reload()}})}}form.addEventListener('submit',async event=>{event.preventDefault();feedback.textContent='';try{await BindungenAuth.loginWithStudentCode(document.querySelector('#student-code').value);render()}catch(error){feedback.textContent=error.message}});document.querySelector('#logout').addEventListener('click',async()=>{await BindungenAuth.logout();location.reload()});render()});
-</script></body></html>
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chemische Bindungen</title>
+  <link rel="stylesheet" href="css/bindungen.css">
+  <link rel="stylesheet" href="css/design-system.css">
+</head>
+<body>
+  <div data-navigation></div>
+  <main class="container">
+    <section class="login-card" id="login-card" aria-labelledby="login-title">
+      <p class="eyebrow">CHEMISCHE BINDUNGEN</p>
+      <h1 id="login-title">CHEMISCHE BINDUNGEN</h1>
+      <p class="subtitle">Deine interaktive Lerneinheit</p>
+      <p>Gib deinen persönlichen Zugangscode ein.</p>
+      <form id="login-form">
+        <label for="student-code">Persönlicher Zugangscode</label>
+        <input id="student-code" name="student-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Zum Beispiel: 9B-K7PX-4M" required>
+        <button class="btn btn-primary" type="submit">Lerneinheit starten</button>
+      </form>
+      <p class="login-feedback" id="login-feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="welcome-card" id="welcome-card" hidden aria-labelledby="welcome-title">
+      <p class="eyebrow">CHEMISCHE BINDUNGEN</p>
+      <h1 id="welcome-title">Willkommen zurück!</h1>
+      <p>Dein Lernfortschritt: <strong id="overall-progress">0 %</strong></p>
+      <p>Zuletzt bearbeitet: <strong id="last-position">Noch nicht begonnen</strong></p>
+      <div class="actions">
+        <a class="btn btn-primary" id="continue-learning" href="pse.html">Weiterlernen →</a>
+        <button class="btn" id="logout" type="button">Abmelden</button>
+      </div>
+    </section>
+
+    <section class="course-home" id="course-home" hidden>
+      <section class="hero">
+        <p class="eyebrow">Materie unter der Lupe</p>
+        <h1>CHEMISCHE<br>BINDUNGEN</h1>
+        <p class="subtitle">Was hält Materie zusammen?</p>
+      </section>
+      <section class="substance-grid" aria-label="Drei Stoffe unter der Lupe">
+        <article class="substance"><div class="substance-visual"><div class="crystal" aria-hidden="true"></div></div><h2>SALZ</h2><div class="zoom-path"><span>Kristall</span>→<span class="accent-ionic">Ionengitter</span></div></article>
+        <article class="substance"><div class="substance-visual"><div class="drop" aria-hidden="true"></div></div><h2>WASSER</h2><div class="zoom-path"><span>Tropfen</span>→<span class="accent-covalent">H₂O</span></div></article>
+        <article class="substance"><div class="substance-visual"><div class="copper" aria-hidden="true"></div></div><h2>KUPFER</h2><div class="zoom-path"><span>Metall</span>→<span class="accent-metallic">Metallgitter</span></div></article>
+      </section>
+      <p class="look-closer">Schau genauer hin.</p>
+      <div class="actions">
+        <a class="btn btn-primary" id="start" href="pse.html">ENTDECKEN</a>
+        <button class="btn btn-danger" id="reset" hidden>FORTSCHRITT ZURÜCKSETZEN</button>
+      </div>
+    </section>
+
+    <section class="teacher-control" aria-label="Lehrersteuerung">
+      <button class="btn teacher-control-button" id="open-teacher-control" type="button">Unterpunkt: Lehrersteuerung</button>
+    </section>
+  </main>
+
+  <dialog class="teacher-control-dialog" id="teacher-control-dialog">
+    <div class="teacher-control-content">
+      <button class="teacher-control-close" id="close-teacher-control" type="button" aria-label="Lehrersteuerung schließen">×</button>
+      <p class="step-label">LEHRERSTEUERUNG</p>
+      <h2>Direkt zu einer Bindungsseite</h2>
+      <form id="teacher-password-form">
+        <label for="teacher-password">Masterpasswort</label>
+        <input id="teacher-password" type="password" autocomplete="off" required>
+        <button class="btn btn-primary" type="submit">Bestätigen</button>
+      </form>
+      <p class="teacher-control-feedback" id="teacher-password-feedback" role="status" aria-live="polite"></p>
+      <div class="teacher-destinations" id="teacher-destinations" hidden>
+        <p>Wähle die Seite, auf der du weitermachen möchtest:</p>
+        <div class="actions">
+          <button class="btn" type="button" data-teacher-target="ionenbildung.html">Ionenbindung</button>
+          <button class="btn" type="button" data-teacher-target="atombindung.html">Atombindung</button>
+          <button class="btn" type="button" data-teacher-target="metallbindung.html">Metallbindung</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="footer">Materie unter der Lupe · offline nutzbar</footer>
+  <script src="js/progress.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const loginCard = document.querySelector('#login-card');
+  const welcome = document.querySelector('#welcome-card');
+  const course = document.querySelector('#course-home');
+  const form = document.querySelector('#login-form');
+  const feedback = document.querySelector('#login-feedback');
+
+  function render() {
+    const p = BindungenProgress.loadProgress();
+    const has = BindungenAuth.isLoggedIn();
+    const percent = Math.round(p.completedMissions.length / 12 * 100);
+    const last = p.lastPosition;
+    loginCard.hidden = has;
+    welcome.hidden = !has;
+    course.hidden = !has;
+    if (!has) return;
+    document.querySelector('#overall-progress').textContent = percent + ' %';
+    document.querySelector('#last-position').textContent = last || 'Noch nicht begonnen';
+    document.querySelector('#continue-learning').href = last || 'pse.html';
+    const start = document.querySelector('#start');
+    const reset = document.querySelector('#reset');
+    const started = p.completedMissions.length > 0;
+    if (started) {
+      start.textContent = 'WEITERLERNEN';
+      start.href = ['', 'pse.html', 'bindungscode.html', 'edelgasregel.html', 'ionenbildung.html', 'ionengitter.html', 'salze.html', 'atombindung.html', 'lewis.html', 'metallbindung.html', 'metalleigenschaften.html', 'bindungsdetektiv.html', 'finale.html'][p.currentMission];
+      reset.hidden = false;
+    }
+    if (!reset.dataset.bound) {
+      reset.dataset.bound = '1';
+      reset.addEventListener('click', () => {
+        if (confirm('Den gesamten Lernfortschritt zurücksetzen?')) {
+          BindungenProgress.resetProgress();
+          location.reload();
+        }
+      });
+    }
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    feedback.textContent = '';
+    try {
+      await BindungenAuth.loginWithStudentCode(document.querySelector('#student-code').value);
+      render();
+    } catch (error) {
+      feedback.textContent = error.message;
+    }
+  });
+
+  document.querySelector('#logout').addEventListener('click', async () => {
+    await BindungenAuth.logout();
+    sessionStorage.removeItem('chemieBindungenTeacherMode');
+    location.reload();
+  });
+
+  const dialog = document.querySelector('#teacher-control-dialog');
+  const openButton = document.querySelector('#open-teacher-control');
+  const closeButton = document.querySelector('#close-teacher-control');
+  const passwordForm = document.querySelector('#teacher-password-form');
+  const passwordInput = document.querySelector('#teacher-password');
+  const passwordFeedback = document.querySelector('#teacher-password-feedback');
+  const destinations = document.querySelector('#teacher-destinations');
+
+  openButton.addEventListener('click', () => {
+    passwordInput.value = '';
+    passwordFeedback.textContent = '';
+    passwordFeedback.className = 'teacher-control-feedback';
+    destinations.hidden = true;
+    passwordForm.hidden = false;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  });
+
+  closeButton.addEventListener('click', () => {
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+  });
+
+  passwordForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (passwordInput.value !== 'Bachmann28121982') {
+      passwordFeedback.textContent = 'Das Masterpasswort ist nicht korrekt.';
+      passwordFeedback.className = 'teacher-control-feedback wrong';
+      passwordInput.select();
+      return;
+    }
+    passwordFeedback.textContent = 'Passwort bestätigt.';
+    passwordFeedback.className = 'teacher-control-feedback correct';
+    passwordForm.hidden = true;
+    destinations.hidden = false;
+  });
+
+  destinations.querySelectorAll('[data-teacher-target]').forEach(button => {
+    button.addEventListener('click', async () => {
+      sessionStorage.setItem('chemieBindungenTeacherMode', '1');
+      if (!BindungenAuth.isLoggedIn()) await BindungenAuth.loginWithStudentCode('CHEMIE9B');
+      const target = button.dataset.teacherTarget;
+      BindungenProgress.patchProgress({ lastPosition: target });
+      location.href = target;
+    });
+  });
+
+  render();
+});
+  </script>
+</body>
+</html>

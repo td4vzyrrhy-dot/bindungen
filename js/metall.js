@@ -1,7 +1,10 @@
 /* Metallbindung: Modelle, Verständnisfragen und bestehender Kursfortschritt. */
 (()=>{'use strict';
 document.addEventListener('DOMContentLoaded',()=>{
- if(!BindungenProgress.loadProgress().metallbindungFreigeschaltet){location.replace('atombindung-abschlusstest.html');return;}
+ const progress=BindungenProgress.loadProgress();
+ const teacherMode=sessionStorage.getItem('chemieBindungenTeacherMode')==='1';
+ const metallFreigeschaltet=progress.metallbindungFreigeschaltet||progress.modules?.metallbindung?.metallbindungFreigeschaltet;
+ if(!metallFreigeschaltet&&!teacherMode){location.replace('atombindung-abschlusstest.html');return;}
  const main=document.querySelector('[data-metal-mission]');if(!main)return;
  const mission=Number(main.dataset.metalMission),key='metallLernen'+mission;
  const saved=BindungenProgress.loadProgress()[key]||{};
